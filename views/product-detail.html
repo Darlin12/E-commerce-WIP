@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav>🛒 SkyStore</nav>
+  <div id="product"></div>
+
+  <script>
+    const id = window.location.pathname.split("/").pop();
+    fetch(`/api/product/${id}`)
+      .then(res => res.json())
+      .then(p => {
+        document.getElementById("product").innerHTML = `
+          <h1>${p.name}</h1>
+          <p>${p.description}</p>
+          <p><strong>$${p.price}</strong></p>
+          <button onclick="alert('Contact sales')">
+            📩 Contact Sales
+          </button>
+        `;
+      });
+  </script>
+</body>
+</html>
